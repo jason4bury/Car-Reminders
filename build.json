@@ -1,0 +1,21 @@
+{
+  "AppName": "Car Reminders",
+  "EntryScript": "src\\Car-Reminders.ps1",
+  "Icon": "assets\\Car-Reminders.ico",
+  "Side": "Home",
+  "Description": "PowerShell/WPF tool for keeping track of MOT, road tax, insurance and other car dates",
+  "RequireAdmin": false,
+  "Release": {
+    "Files": {
+      "Car-Reminders.ps1": "src\\Car-Reminders.ps1",
+      "New-CarRemindersShortcut.ps1": "src\\New-CarRemindersShortcut.ps1",
+      "Car Reminders.cmd": "release\\Car Reminders.cmd",
+      "assets\\Car-Reminders.ico": "assets\\Car-Reminders.ico",
+      "assets\\Car-Reminders.png": "assets\\Car-Reminders.png",
+      "README.md": "README.md",
+      "CHANGELOG.md": "CHANGELOG.md",
+      "LICENSE": "LICENSE"
+    },
+    "Shortcut": "New-CarRemindersShortcut.ps1"
+  }
+}
