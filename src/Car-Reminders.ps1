@@ -40,7 +40,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Car Reminders v<version>".
 $script:AppName     = 'Car Reminders'
-$script:AppVersion  = '1.00'
+$script:AppVersion  = '1.01'
 $script:Description = 'PowerShell/WPF tool for keeping track of MOT, road tax, insurance and other car dates'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Car-Reminders'
@@ -503,8 +503,9 @@ WHAT IT DOES
 Car Reminders keeps the dates that matter for each of your cars in one place: the MOT, road tax, insurance, service, breakdown cover and anything else you want reminding about. The Coming up list shows what's overdue in red and what's due soon in amber, with how many days are left, so nothing slips by.
 
 ADDING A CAR
-Click Add car. Give it a name you know it by (such as Blue Focus or The van), and the make and model and registration if you like. Type any dates you already know (MOT due, road tax due, insurance renews, service due) and each one becomes a reminder. Leave a date empty to skip it. The cars are listed on the left: click one to see only its dates, or All cars to see everything. Each car shows how many of its dates are overdue or due soon.
+Click Add car. Give it a name you know it by (such as Blue Focus or The van), and the make and model and registration if you like. Type any dates you already know (MOT due, road tax due, insurance renews, service due) and each one becomes a reminder. Leave a date empty to skip it. Click Add car at the bottom of that window to keep it. The cars are listed on the left: click one to see only its dates, or All cars to see everything. Each car shows how many of its dates are overdue or due soon.
 To add or change a car's dates later, pick the car and click Edit car (or double-click it): the same date boxes are there, showing the dates it has now.
+To take a car off the list, pick it and click Remove car (under the cars). Its dates and history go too, so do a Backup first if you might want them back.
 
 ADDING A REMINDER
 Click Add reminder (it's for the car you've picked on the left). Pick what it is: MOT, Road tax, Insurance, Service, Breakdown cover or Other. The name, how often it comes round and how early to warn you are filled in for you, and you can change any of them. The company, cost and notes are there if you want them.
@@ -527,7 +528,7 @@ ON YOUR CALENDAR
 Save to calendar saves every date as a calendar file (.ics), each with a reminder at its warning time. Open it with Outlook or Windows Calendar, or send it to your phone, to have the dates there too. It's a copy: save it again after you change the dates.
 
 AT SIGN-IN
-In Settings, tick Check when I sign in to Windows. Each time you sign in, Car Reminders looks at your dates, and if anything is overdue or due soon it shows a small window with them; if not, it shows nothing. This puts a shortcut called Car Reminders check in your Startup folder (untick it to take it away). The shortcut is pointed at the copy of Car Reminders you start, so start the new one once after an update.
+In Settings, tick Check when I sign in to Windows. Each time you sign in, Car Reminders looks at your dates, and if anything is overdue or due soon it shows a small window with them; if not, it shows nothing. Open Car Reminders in that window opens the app itself; Close just shuts the window. This puts a shortcut called Car Reminders check in your Startup folder (untick it to take it away). The shortcut is pointed at the copy of Car Reminders you start, so start the new one once after an update.
 
 BACKUP AND RESTORE
 Settings has Backup, which saves your cars, dates, history and settings as one zip, and Restore, which puts a backup back. Restore keeps your current list as a copy first, so nothing is lost.

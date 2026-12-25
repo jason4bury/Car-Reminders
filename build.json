@@ -3,7 +3,7 @@
   "EntryScript": "src\\Car-Reminders.ps1",
   "Icon": "assets\\Car-Reminders.ico",
   "Side": "Home",
-  "Description": "PowerShell/WPF tool for keeping track of MOT, road tax, insurance and other car dates",
+  "Description": "PowerShell/WPF tool for keeping track of MOT, road tax, insurance, service and other car dates",
   "RequireAdmin": false,
   "Release": {
     "Files": {
