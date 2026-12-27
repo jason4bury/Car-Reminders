@@ -40,7 +40,7 @@ $ErrorActionPreference = 'Stop'
 # The version lives here and in CHANGELOG.md; Build.cmd stops if they disagree.
 # Two-digit minor: 1.00, 1.01 ... 1.10. The release folder is "Car Reminders v<version>".
 $script:AppName     = 'Car Reminders'
-$script:AppVersion  = '1.03'
+$script:AppVersion  = '1.04'
 $script:Description = 'PowerShell/WPF tool for keeping track of MOT, road tax, insurance and other car dates'
 $script:Copyright   = 'Copyright (c) 2026 Jason Rhodes'
 $script:RepoUrl     = 'https://github.com/jason4bury/Car-Reminders'
@@ -499,79 +499,131 @@ function Show-About {
 #  Help
 # ---------------------------------------------------------------------------
 $script:HelpText = @'
-WHAT IT DOES
+=== Getting started
+## What it does
 Car Reminders keeps the dates that matter for each of your cars in one place: the MOT, road tax, insurance, service, breakdown cover and anything else you want reminding about. The Coming up list shows what's overdue in red and what's due soon in amber, with how many days are left, so nothing slips by.
-
-ADDING A CAR
-Click Add car. Give it a name you know it by (such as Blue Focus or The van), and the make and model and registration if you like. Type any dates you already know (MOT due, road tax due, insurance renews, service due) and each one becomes a reminder. Leave a date empty to skip it. Click Add car at the bottom of that window to keep it. The cars are listed on the left: click one to see only its dates, or All cars to see everything. Each car shows how many of its dates are overdue or due soon.
-To add or change a car's dates later, pick the car and click Edit car (or double-click it): the same date boxes are there, showing the dates it has now.
-To take a car off the list, pick it and click Remove car (under the cars). Its dates and history go too, so do a Backup first if you might want them back.
-
-ADDING A REMINDER
+## Adding a car
+1. Click Add car. Give it a name you know it by (such as Blue Focus or The van), and the make and model and registration if you like.
+2. Type any dates you already know (MOT due, road tax due, insurance renews, service due) and each one becomes a reminder. Leave a date empty to skip it.
+3. Click Add car at the bottom of that window to keep it.
+The cars are listed on the left: click one to see only its dates, or All cars to see everything. Each car shows how many of its dates are overdue or due soon.
+- To add or change a car's dates later, pick the car and click Edit car (or double-click it): the same date boxes are there, showing the dates it has now.
+- To take a car off the list, pick it and click Remove car (under the cars). Its dates and history go too, so do a Backup first if you might want them back.
+## Adding a reminder
 Click Add reminder (it's for the car you've picked on the left). Pick what it is: MOT, Road tax, Insurance, Service, Breakdown cover or Other. The name, how often it comes round and how early to warn you are filled in for you, and you can change any of them. The company, cost and notes are there if you want them.
-
-TYPING DATES
+## Typing dates
 Type a date the way you'd write it, such as 12/3/2027, 12 Mar 2027 or 12 March 2027. The day it means is shown underneath, so you can see it's right. Today puts in today's date, and Clear empties the box.
 
-COMING UP, ALL AND DONE
-Coming up shows only what's overdue or due within its warning time (30 days for most things; you can change it on each reminder). All shows every date, soonest first. Done shows the history: everything you've marked as done, newest first, with the date, cost and mileage. Find (with its Clear button) looks through the names, cars, companies and notes.
+=== Your dates
+## Coming up, All and Done
+- Coming up shows only what's overdue or due within its warning time (30 days for most things; you can change it on each reminder).
+- All shows every date, soonest first.
+- Done shows the history: everything you've marked as done, newest first, with the date, cost and mileage.
+- Find (with its Clear button) looks through the names, cars, companies and notes.
 Overdue is red, due soon is amber and the rest are green.
-
-WHEN SOMETHING'S DONE
+## When something's done
 Pick it and click Done (or double-click it and click Done there). Put in the day it was done, and the cost, company and mileage if you like. Next due is worked out for you: a year on for most things, from the date it was due. You can change it, or empty it if it won't come round again. The old date goes into the car's history on the Done tab.
+## The MOT and service
 The MOT works the way the rules do: an MOT done up to a month (less a day) before it runs out keeps its date, so the next one is due a year after the old date. Done any earlier, or late, the next one is due a year (less a day) after the test. A service is counted from the day it was done.
-
-GOV.UK LINKS
+## GOV.UK links
 For an MOT, Check MOT on GOV.UK opens the official Check the MOT status of a vehicle page; for road tax, Tax it on GOV.UK opens Tax your vehicle. If the car has a registration, it's copied first, so you can paste it straight in. Car Reminders doesn't look anything up itself and sends nothing anywhere.
 
-ON YOUR CALENDAR
+=== Reminders
+## On your calendar
 Save to calendar saves every date as a calendar file (.ics), each with a reminder at its warning time. Open it with Outlook or Windows Calendar, or send it to your phone, to have the dates there too. It's a copy: save it again after you change the dates.
+## At sign-in
+In Settings, tick Check when I sign in to Windows. Each time you sign in, Car Reminders looks at your dates, and if anything is overdue or due soon it shows a small window with them; if not, it shows nothing.
+- Open Car Reminders in that window opens the app itself; Close just shuts the window.
+- This puts a shortcut called Car Reminders check in your Startup folder (untick it to take it away).
+- The shortcut is pointed at the copy of Car Reminders you start, so start the new one once after an update.
 
-AT SIGN-IN
-In Settings, tick Check when I sign in to Windows. Each time you sign in, Car Reminders looks at your dates, and if anything is overdue or due soon it shows a small window with them; if not, it shows nothing. Open Car Reminders in that window opens the app itself; Close just shuts the window. This puts a shortcut called Car Reminders check in your Startup folder (untick it to take it away). The shortcut is pointed at the copy of Car Reminders you start, so start the new one once after an update.
-
-BACKUP AND RESTORE
+=== More
+## Backup and restore
 Settings has Backup, which saves your cars, dates, history and settings as one zip, and Restore, which puts a backup back. Restore keeps your current list as a copy first, so nothing is lost.
-
-SETTINGS
+## Settings
 Settings has the look: Light, Dark or the same as Windows (the start setting), used from the next start, the sign-in check and Backup and Restore. Settings stays open after Save; Close shuts it.
-
-WHERE YOUR DATA IS KEPT
+## Keys
+- F1 opens Help.
+- In the list: Enter edits the one you're on, D marks it done, Delete removes it.
+- Ctrl+F goes to Find; Escape empties it.
+## Where your data is kept
 Your cars, dates, history and settings are kept on this PC in %APPDATA%\Car Reminders (cars.json and settings.json). About shows the full path. Registrations and everything else stay on this PC: nothing is sent anywhere.
-
-KEYS
-F1 opens Help. In the list: Enter edits the one you're on, D marks it done, Delete removes it. Ctrl+F goes to Find; Escape empties it.
 '@
 
 function Show-Help {
+    <# Help, one page per topic (buttons along the top). -Topic opens a page, such as More. #>
+    param([string]$Topic = 'Getting started', $Owner = $script:Window)
     $x = @'
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Width="720" Height="660" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
-        FontFamily="Segoe UI" FontSize="13.5" Background="{Card}" Foreground="{Ink}">
+        Width="1100" Height="880" ShowInTaskbar="False" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI" FontSize="14.5" Background="{Card}" Foreground="{Ink}">
   <Window.Resources>
 STYLES
   </Window.Resources>
-  <DockPanel Margin="22,18,22,16">
+  <DockPanel Margin="24,18,24,16">
+    <WrapPanel x:Name="HelpTabs" DockPanel.Dock="Top" Margin="0,0,0,14"/>
     <Button x:Name="HelpClose" DockPanel.Dock="Bottom" Content="Close" HorizontalAlignment="Right" MinWidth="80" Margin="0,14,0,0" IsCancel="True" IsDefault="True"/>
-    <ScrollViewer VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,10,0"/></ScrollViewer>
+    <Border BorderBrush="{Line}" BorderThickness="0,1,0,0" Padding="0,10,0,0">
+      <ScrollViewer x:Name="HelpScroll" VerticalScrollBarVisibility="Auto"><StackPanel x:Name="HelpHost" Margin="0,0,14,0" MaxWidth="880" HorizontalAlignment="Left"/></ScrollViewer>
+    </Border>
   </DockPanel>
 </Window>
 '@
-    $w = New-XamlWindow $x $script:Window
+    $w = New-XamlWindow $x $Owner
     $w.Title = "$script:AppName Help"
-    $hostPanel = $w.FindName('HelpHost')
-    $tb = $null
+    $pages = [ordered]@{}
+    $name = ''
     foreach ($line in ($script:HelpText -split "`r?`n")) {
-        $isHead = $line -cmatch '^[A-Z][A-Z ,.:?'']+$'
-        if ($isHead -or -not $tb) {
-            $tb = New-Object Windows.Controls.TextBlock
-            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 21
-            [void]$hostPanel.Children.Add($tb)
-        } elseif ($tb.Inlines.Count) { $tb.Inlines.Add((New-Object Windows.Documents.LineBreak)) }
-        $run = New-Object Windows.Documents.Run $line
-        if ($isHead) { $run.FontWeight = 'SemiBold'; $run.Foreground = Get-Brush 'Accent' }
-        $tb.Inlines.Add($run)
+        if ($line -match '^=== (.+)$') { $name = $Matches[1]; $pages[$name] = New-Object System.Collections.Generic.List[string]; continue }
+        if ($name) { $pages[$name].Add($line) }
     }
+    $state = @{ Window = $w; Pages = $pages; Host = $w.FindName('HelpHost'); Scroll = $w.FindName('HelpScroll'); Tabs = $w.FindName('HelpTabs'); Buttons = @{} }
+    $state.Show = {
+        param($st, [string]$Page)
+        $hostPanel = $st.Host
+        $hostPanel.Children.Clear()
+        foreach ($k in $st.Buttons.Keys) {
+            $b = $st.Buttons[$k]
+            if ($k -eq $Page) { $b.Style = $st.Window.FindResource('Accent') } else { $b.ClearValue([Windows.FrameworkElement]::StyleProperty) }
+        }
+        $title = New-Object Windows.Controls.TextBlock
+        $title.Text = $Page; $title.FontSize = 22; $title.FontWeight = 'SemiBold'; $title.Margin = '0,0,0,4'
+        [void]$hostPanel.Children.Add($title)
+        foreach ($line in $st.Pages[$Page]) {
+            if (-not $line.Trim()) { continue }
+            $tb = New-Object Windows.Controls.TextBlock
+            $tb.TextWrapping = 'Wrap'; $tb.LineHeight = 22
+            if ($line -match '^## (.+)$') {
+                $tb.Text = $Matches[1]; $tb.FontWeight = 'SemiBold'; $tb.FontSize = 16; $tb.Foreground = Get-Brush 'Accent'; $tb.Margin = '0,16,0,6'
+                [void]$hostPanel.Children.Add($tb); continue
+            }
+            $mark = ''
+            if ($line -match '^(\d+)\. (.+)$') { $mark = "$($Matches[1])."; $line = $Matches[2] }
+            elseif ($line -match '^- (.+)$') { $mark = [string][char]0x2022; $line = $Matches[1] }
+            if ($mark) {
+                $row = New-Object Windows.Controls.DockPanel
+                $row.Margin = '6,2,0,4'
+                $m = New-Object Windows.Controls.TextBlock
+                $m.Text = $mark; $m.Width = 26; $m.Foreground = Get-Brush 'Accent'; $m.FontWeight = 'SemiBold'; $m.LineHeight = 22
+                [Windows.Controls.DockPanel]::SetDock($m, 'Left')
+                $tb.Text = $line
+                [void]$row.Children.Add($m); [void]$row.Children.Add($tb)
+                [void]$hostPanel.Children.Add($row); continue
+            }
+            $tb.Text = $line; $tb.Margin = '0,0,0,6'
+            [void]$hostPanel.Children.Add($tb)
+        }
+        $st.Scroll.ScrollToTop()
+    }
+    foreach ($p in $pages.Keys) {
+        $b = New-Object Windows.Controls.Button
+        $b.Content = $p; $b.Margin = '0,0,8,8'; $b.MinWidth = 90; $b.Tag = @{ St = $state; Page = $p }
+        $b.Add_Click({ & $this.Tag.St.Show $this.Tag.St $this.Tag.Page })
+        $state.Buttons[$p] = $b
+        [void]$state.Tabs.Children.Add($b)
+    }
+    if (-not $pages.Contains($Topic)) { $Topic = @($pages.Keys)[0] }
+    & $state.Show $state $Topic
     $w.FindName('HelpClose').Add_Click({ [Windows.Window]::GetWindow($this).Close() })
     [void]$w.ShowDialog()
 }
